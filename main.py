@@ -8,7 +8,9 @@ TEXT = "The hot-sauce bottle, rinsed twice, holds 10 ml. Orange 6, bergamot 4, r
 
 assert 1 <= len(TEXT) <= 280, "entry text length is out of range"
 
-output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if output_dir is None:
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
 target_dir = Path(output_dir)
 target_dir.mkdir(parents=True, exist_ok=True)
 (target_dir / "entry.txt").write_bytes(TEXT.encode("utf-8"))
